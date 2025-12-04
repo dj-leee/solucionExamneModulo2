@@ -12,6 +12,7 @@ estadoSelect.addEventListener("change", function () {
         ratingInput.style.display = "block";
         labelRating.style.display = "block";
     } else {
+        ratingInput.required = false;
         ratingInput.style.display = "none";
         labelRating.style.display = "none";
     }
@@ -47,11 +48,11 @@ form.addEventListener("submit", function (event) {
 
     // Tener dos variables, una para vistos y una para pendientes. Y que se vayan progresando en unidades de 1, cada vez que se clique un stado
     if (status === "visto") {
-        pendientes++;
-        pendientesNumero.textContent = pendientes;
-    } else {
         vistos++;
         vistosNumero.textContent = vistos;
+    } else {
+        pendientes++;
+        pendientesNumero.textContent = pendientes;
     }
 
     // Resetear el formulario
